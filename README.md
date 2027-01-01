@@ -15,7 +15,9 @@ A website, and a Python package and <code>days</code> command with no dependenci
 
 ## Download
 
-**[Get the latest release](https://github.com/Edx-X11/EDX-Days/releases/latest)**: apps for Windows, macOS and Linux (AppImage, .deb, .rpm, Flatpak, Snap), plus terminal editions that run as far back as Windows 7. See the wiki's [Apps](https://github.com/Edx-X11/EDX-Days/wiki/Apps) page for which file to pick.
+**Install it from the website**: open [days.etworks.xyz](https://days.etworks.xyz/) and use your browser's Install option (on iPhone and iPad: Share, then Add to Home Screen). It gets its own icon and window and opens offline.
+
+**[Or get the latest release](https://github.com/Edx-X11/EDX-Days/releases/latest)**: apps for Windows, macOS, Linux (AppImage, .deb, .rpm, Flatpak, Snap; x86-64 and ARM), FreeBSD and Android, plus terminal editions that run as far back as Windows 7 and a one-file `.pyz` for anything with Python 3.8. See the wiki's [Apps](https://github.com/Edx-X11/EDX-Days/wiki/Apps) page for which to pick.
 
 ## What it reads
 
@@ -56,7 +58,7 @@ $ days progress
 $ days next friday --json
 ```
 
-With no arguments it asks for a date, as the original script did. `python3 main.py …` still works without installing. Python 3.10 or newer, nothing else needed.
+With no arguments it asks for a date, as the original script did. `python3 main.py …` still works without installing. Python 3.8 or newer, nothing else needed.
 
 ## The Python package
 
