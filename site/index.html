@@ -7,7 +7,7 @@
 <meta name="description" content="Type a date the way you'd say it, like the 5th of May twenty twenty, next friday or Burns Night, and see its day of the year, days left, weekday and week. Count days between dates and keep countdowns. Free and open source.">
 <meta name="theme-color" content="#0f080c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#efe2e5" media="(prefers-color-scheme: light)">
-<script>try{var t=localStorage.getItem('edx-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('edx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="canonical" href="https://days.etworks.xyz/">
 <meta property="og:title" content="EDX Days">
 <meta property="og:description" content="Type a date any way you'd say it, and count the days around it.">
@@ -17,6 +17,13 @@
 <meta property="og:image" content="https://days.etworks.xyz/static/img/icon-256.png">
 <meta name="twitter:card" content="summary">
 <meta name="author" content="Maddie/Matta (E_DX)">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EDX Days">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="EDX Days">
+<link rel="apple-touch-icon" href="static/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="static/img/favicon-32.png">
 <link rel="icon" type="image/svg+xml" href="static/img/days.svg">
 <link rel="preload" href="static/fonts/Gelasio.woff" as="font" type="font/woff" crossorigin>
@@ -24,6 +31,8 @@
 <link rel="stylesheet" href="static/base.css">
 <link rel="stylesheet" href="static/app.css">
 <link rel="stylesheet" href="static/edx-load.css">
+<link rel="stylesheet" href="static/compat.css">
+<script src="static/old.js"></script>
 <script src="static/edx-load.js"></script>
 <script type="application/ld+json">
 {
@@ -34,7 +43,7 @@
  "description": "Reads dates written the way people say them and counts the days around them: day of the year, days left, ISO week, days between dates and countdowns. A Python package and command too.",
  "url": "https://days.etworks.xyz/",
  "applicationCategory": "UtilitiesApplication",
- "operatingSystem": "Any (web browser); Python 3.10+ for the command",
+ "operatingSystem": "Any (web browser); Python 3.8+ for the command",
  "isAccessibleForFree": true,
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
  "license": "https://opensource.org/licenses/MIT",
@@ -57,6 +66,7 @@
   <div class="top-right">
   <nav aria-label="Site">
     <a href="#read">Any date</a>
+    <a class="wide" href="#app">Get the app</a>
     <a class="wide" href="#between">Between</a>
     <a href="#countdowns">Countdowns</a>
     <a class="wide" href="#terminal">Terminal</a>
@@ -121,7 +131,7 @@
 <section class="block split" id="terminal" aria-labelledby="term-title">
   <div>
     <h2 id="term-title">In your terminal</h2>
-    <p>The same date reading as a command, with a coloured year bar. Python 3.10 or newer, nothing else to install.</p>
+    <p>The same date reading as a command, with a coloured year bar. Python 3.8 or newer, nothing else to install.</p>
     <pre class="code">pip install git+https://github.com/Edx-X11/EDX-Days
 <span class="c">$</span> days the 5th of May twenty twenty
 <span class="c">$</span> days until christmas
@@ -142,6 +152,18 @@
       <li><strong>No year?</strong> It means this year. Countdowns go to the next one.</li>
     </ul>
   </div>
+</section>
+
+<section class="block" id="app" aria-labelledby="app-title">
+  <h2 id="app-title">Get the app</h2>
+  <p class="intro">EDX Days installs as an app straight from this page: its own icon and window, and it opens with no connection. Nothing to download, and it updates itself.</p>
+  <div class="row">
+    <button class="btn btn-primary" type="button" id="install-btn" hidden>Install EDX Days</button>
+    <a class="btn btn-quiet" href="https://github.com/Edx-X11/EDX-Days/releases/latest">Downloads for every system</a>
+    <a class="btn btn-quiet" href="https://github.com/Edx-X11/EDX-Days/wiki/Apps">Which one do I pick?</a>
+  </div>
+  <p class="note" id="install-how">Use your browser's <b>Install</b> or <b>Add to Home Screen</b> option.</p>
+  <p class="note">Prefer a download? There are apps for Windows, macOS, Linux, FreeBSD and Android, and a terminal edition that runs on anything with Python, older computers included.</p>
 </section>
 
 <section class="block" id="vrchat" aria-labelledby="vrchat-title">
@@ -183,5 +205,6 @@
 <script src="static/days.js" defer></script>
 <script src="static/app.js" defer></script>
 <script src="static/theme.js" defer></script>
+<script src="static/install.js" defer></script>
 </body>
 </html>

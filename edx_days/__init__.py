@@ -3,4 +3,4 @@ from .parse import parse_date, NAMED_DAYS, easter
 from .count import facts, between, until, year_progress
 
 __all__ = ["parse_date", "NAMED_DAYS", "easter", "facts", "between", "until", "year_progress"]
-__version__ = "2.0.0"
+__version__ = "2.1.0"

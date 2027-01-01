@@ -14,10 +14,10 @@ env:
 
 jobs:
   python:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
-        python: ['3.10', '3.13']
+        python: ['3.8', '3.13']
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -30,6 +30,10 @@ jobs:
           pip install .
           days until christmas --today 2026-12-14 | grep -qx "11 days until Friday 25 December 2026."
           days progress --json --today 2026-12-14
+      - name: The one-file edition (.pyz)
+        run: |
+          python app/make-pyz.py EDX-Days.pyz
+          python EDX-Days.pyz until christmas --today 2026-12-14 | grep -qx "11 days until Friday 25 December 2026."
       - name: The website's test file is up to date
         run: |
           python tools/make-count-vectors.py
