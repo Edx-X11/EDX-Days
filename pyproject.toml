@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edx-days"
-version = "2.1.0"
+version = "2.1.1"
 description = "Read a date written any way you'd say it, and count the days around it."
 readme = "README.md"
 license = { text = "MIT" }
