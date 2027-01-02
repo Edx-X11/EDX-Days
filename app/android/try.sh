@@ -28,6 +28,7 @@ start
 
 sees 'Type a date' || trouble
 shot opened
+tap 'Try a date'          # scrolls down to the date box and its examples
 tap 'christmas'
 sees '25 December' || trouble
 shot read
