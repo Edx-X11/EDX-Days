@@ -386,7 +386,9 @@ jobs:
     # iPhone and iPad: built without signing (Apple only signs for its own store), so it is installed with a
     # sideloading app such as AltStore or Sideloadly. Then started on a simulated iPhone and used there.
     needs: prepare
-    runs-on: macos-15
+    # An Intel Mac: GitHub's Apple Silicon ones are often queued for hours. The app itself is built for the phones'
+    # own processor either way; only the simulator copy follows the Mac.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
